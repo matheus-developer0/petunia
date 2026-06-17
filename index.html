@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petúnia Store | Boutique de Moda Feminina Premium</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <!-- Font Awesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        petunia: {
+                            light: '#FFF0F2',  // Rosa ultra suave de fundo
+                            soft: '#FBCED5',   // Rosa suave para botões/hover
+                            base: '#E598A4',   // Rosa médio elegante
+                            dark: '#A65B68',   // Rosa escuro sofisticado
+                            gold: '#D4AF37',   // Dourado para detalhes premium
+                            darkest: '#1C1919' // Quase preto para contrastes
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos customizados para barra de rolagem e efeitos suaves */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E598A4;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A65B68;
+        }
+        .text-stroke {
+            -webkit-text-stroke: 1px rgba(28, 25, 25, 0.2);
+            color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900 font-sans antialiased overflow-x-hidden">
+
+    <!-- BARRA INFORMATIVA SUPERIOR -->
+    <div class="bg-petunia-darkest text-white text-xs py-2 px-4 select-none relative overflow-hidden z-50">
+        <div id="top-bar-carousel" class="flex justify-center items-center transition-all duration-500 transform">
+            <span class="flex items-center gap-2 font-light tracking-widest uppercase">
+                <i class="fa-solid fa-truck text-petunia-soft text-[10px]"></i> Frete grátis acima de R$199
+            </span>
+        </div>
+    </div>
+
+    <!-- HEADER / TOPO DO SITE -->
+    <header class="sticky top-0 bg-white/95 backdrop-blur-md shadow-sm z-40 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Menu Toggle (Mobile) -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-stone-800 hover:text-petunia-base transition-colors" aria-label="Menu">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+
+                <!-- Logo -->
+                <a href="#" class="flex flex-col items-center">
+                    <span class="font-serif text-2xl sm:text-3xl tracking-[0.25em] font-medium text-stone-950 uppercase">Petúnia</span>
+                    <span class="text-[9px] tracking-[0.4em] font-light uppercase text-stone-500 -mt-1">Store</span>
+                </a>
+
+                <!-- Menu de Navegação Desktop -->
+                <nav class="hidden lg:flex space-x-8">
+                    <a href="#" class="text-sm font-medium tracking-widest text-stone-900 hover:text-petunia-base transition-colors uppercase">Início</a>
+                    <a href="#categorias" class="text-sm font-medium tracking-widest text-stone-600 hover:text-petunia-base transition-colors uppercase">Categorias</a>
+                    <a href="#produtos" class="text-sm font-medium tracking-widest text-stone-600 hover:text-petunia-base transition-colors uppercase">Coleção</a>
+                    <a href="#looks" class="text-sm font-medium tracking-widest text-stone-600 hover:text-petunia-base transition-colors uppercase">Looks</a>
+                    <a href="#depoimentos" class="text-sm font-medium tracking-widest text-stone-600 hover:text-petunia-base transition-colors uppercase">Depoimentos</a>
+                </nav>
+
+                <!-- Ações do Lado Direito -->
+                <div class="flex items-center space-x-4 sm:space-x-6">
+                    <!-- WhatsApp Destaque -->
+                    <a href="https://wa.me/5511999999999?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20as%20peças%20da%20Petúnia%20Store!" target="_blank" 
+                       class="hidden md:flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-sm hover:shadow transition-all duration-300 uppercase tracking-wider">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span>Falar no WhatsApp</span>
+                    </a>
+                    
+                    <!-- Carrinho Ícone com Contador -->
+                    <button onclick="openCart()" class="relative p-2 text-stone-800 hover:text-petunia-base transition-colors focus:outline-none" aria-label="Carrinho de compras">
+                        <i class="fa-solid fa-bag-shopping text-xl"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-petunia-base text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MENU MOBILE -->
+    <div id="mobile-menu" class="fixed inset-0 bg-stone-900/40 backdrop-blur-sm z-50 transform translate-x-full transition-transform duration-300 lg:hidden">
+        <div class="w-80 max-w-[85vw] h-full bg-white p-6 shadow-xl flex flex-col justify-between">
+            <div>
+                <div class="flex justify-between items-center mb-8 pb-4 border-b border-stone-100">
+                    <span class="font-serif text-xl tracking-[0.15em] font-semibold text-stone-900 uppercase">Menu</span>
+                    <button onclick="toggleMobileMenu()" class="text-stone-500 hover:text-stone-900">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <div class="flex flex-col space-y-5">
+                    <a href="#" onclick="toggleMobileMenu()" class="text-base font-medium text-stone-900 hover:text-petunia-base transition-colors py-1">Início</a>
+                    <a href="#categorias" onclick="toggleMobileMenu()" class="text-base font-medium text-stone-600 hover:text-petunia-base transition-colors py-1">Categorias</a>
+                    <a href="#produtos" onclick="toggleMobileMenu()" class="text-base font-medium text-stone-600 hover:text-petunia-base transition-colors py-1">Coleção Completa</a>
+                    <a href="#looks" onclick="toggleMobileMenu()" class="text-base font-medium text-stone-600 hover:text-petunia-base transition-colors py-1">Moda & Inspiração</a>
+                    <a href="#depoimentos" onclick="toggleMobileMenu()" class="text-base font-medium text-stone-600 hover:text-petunia-base transition-colors py-1">Depoimentos</a>
+                </div>
+            </div>
+            
+            <div class="pt-6 border-t border-stone-100 space-y-4">
+                <a href="https://wa.me/5511999999999" target="_blank" class="flex items-center justify-center gap-3 bg-emerald-500 text-white font-semibold py-3 rounded-xl hover:bg-emerald-600 transition-colors w-full">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    Falar Conosco
+                </a>
+                <p class="text-center text-xs text-stone-400">Petúnia Store © 2026</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARROSSEL PRINCIPAL (BANNER HERO) -->
+    <section class="relative h-[480px] sm:h-[600px] lg:h-[720px] bg-stone-100 overflow-hidden">
+        <!-- Slides -->
+        <div class="relative h-full w-full">
+            <!-- Slide 1 -->
+            <div id="slide-0" class="slide absolute inset-0 opacity-100 transition-opacity duration-1000 ease-in-out">
+                <div class="absolute inset-0 bg-stone-900/30 z-10"></div>
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1600&auto=format&fit=crop" class="w-full h-full object-cover object-center" alt="Nova Coleção Primavera Verão Petúnia Store">
+                <div class="absolute inset-0 z-20 flex items-center">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                        <div class="max-w-xl text-white">
+                            <span class="inline-block text-xs uppercase tracking-[0.3em] font-semibold text-petunia-soft mb-3 bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full">Exclusividade</span>
+                            <h2 class="font-serif text-4xl sm:text-6xl font-light leading-tight mb-4 drop-shadow-sm">Nova Coleção <br><span class="font-semibold italic">Primavera</span></h2>
+                            <p class="text-sm sm:text-base text-stone-100 font-light tracking-wide mb-8 leading-relaxed">Descubra peças de tecidos nobres e cortes fluidos criados para destacar sua beleza única com conforto e sofisticação.</p>
+                            <div class="flex flex-wrap gap-4">
+                                <a href="#produtos" class="bg-white text-stone-950 hover:bg-petunia-soft hover:text-stone-950 px-6 sm:px-8 py-3.5 text-xs tracking-[0.2em] uppercase font-bold transition-all duration-300 rounded-sm">Comprar Agora</a>
+                                <a href="#categorias" class="border border-white/60 hover:bg-white/10 text-white px-6 sm:px-8 py-3.5 text-xs tracking-[0.2em] uppercase font-bold transition-all duration-300 rounded-sm">Ver Coleção</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div id="slide-1" class="slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
+                <div class="absolute inset-0 bg-stone-900/25 z-10"></div>
+                <img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?q=80&w=1600&auto=format&fit=crop" class="w-full h-full object-cover object-center" alt="Tendências Alfaiataria Feminina">
+                <div class="absolute inset-0 z-20 flex items-center">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                        <div class="max-w-xl text-white">
+                            <span class="inline-block text-xs uppercase tracking-[0.3em] font-semibold text-petunia-soft mb-3 bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full">Tendências</span>
+                            <h2 class="font-serif text-4xl sm:text-6xl font-light leading-tight mb-4">Alfaiataria <br><span class="font-semibold italic">Atemporal</span></h2>
+                            <p class="text-sm sm:text-base text-stone-100 font-light tracking-wide mb-8 leading-relaxed">Conjuntos e blazers premium que elevam o seu estilo profissional e casual com elegância moderna.</p>
+                            <div class="flex flex-wrap gap-4">
+                                <a href="#produtos" class="bg-white text-stone-950 hover:bg-petunia-soft hover:text-stone-950 px-6 sm:px-8 py-3.5 text-xs tracking-[0.2em] uppercase font-bold transition-all duration-300 rounded-sm">Conhecer Peças</a>
+                                <a href="https://wa.me/5511999999999" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 sm:px-8 py-3.5 text-xs tracking-[0.2em] uppercase font-bold transition-all duration-300 rounded-sm flex items-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div id="slide-2" class="slide absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out">
+                <div class="absolute inset-0 bg-stone-900/35 z-10"></div>
+                <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=1600&auto=format&fit=crop" class="w-full h-full object-cover object-center" alt="Vestidos e Peças Especiais Petúnia">
+                <div class="absolute inset-0 z-20 flex items-center">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                        <div class="max-w-xl text-white">
+                            <span class="inline-block text-xs uppercase tracking-[0.3em] font-semibold text-petunia-soft mb-3 bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full">Estilo Pessoal</span>
+                            <h2 class="font-serif text-4xl sm:text-6xl font-light leading-tight mb-4">Valorize seu <br><span class="font-semibold italic">Brilho Próprio</span></h2>
+                            <p class="text-sm sm:text-base text-stone-100 font-light tracking-wide mb-8 leading-relaxed">Vestidos fluidos, estampas autorais e caimento impecável para todas as suas ocasiões especiais.</p>
+                            <div class="flex flex-wrap gap-4">
+                                <a href="#produtos" class="bg-white text-stone-950 hover:bg-petunia-soft hover:text-stone-950 px-6 sm:px-8 py-3.5 text-xs tracking-[0.2em] uppercase font-bold transition-all duration-300 rounded-sm">Ver Novidades</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controles do Carrossel -->
+        <button onclick="prevSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full border border-white/20 bg-black/10 hover:bg-white/20 backdrop-blur-xs flex items-center justify-center text-white transition-all duration-300" aria-label="Slide anterior">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button onclick="nextSlide()" class="absolute right-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full border border-white/20 bg-black/10 hover:bg-white/20 backdrop-blur-xs flex items-center justify-center text-white transition-all duration-300" aria-label="Próximo slide">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <!-- Indicadores de Slides -->
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex space-x-2">
+            <span onclick="setSlide(0)" class="slide-dot w-8 h-1 rounded-full bg-white cursor-pointer transition-all duration-300"></span>
+            <span onclick="setSlide(1)" class="slide-dot w-8 h-1 rounded-full bg-white/40 hover:bg-white/70 cursor-pointer transition-all duration-300"></span>
+            <span onclick="setSlide(2)" class="slide-dot w-8 h-1 rounded-full bg-white/40 hover:bg-white/70 cursor-pointer transition-all duration-300"></span>
+        </div>
+    </section>
+
+    <!-- SEÇÃO CATEGORIAS -->
+    <section id="categorias" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-16">
+                <span class="text-xs uppercase tracking-[0.25em] font-medium text-petunia-base block mb-2">Selecione por</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-light text-stone-950 uppercase tracking-widest">Nossas Categorias</h2>
+                <div class="h-[1px] w-12 bg-petunia-base mx-auto mt-4"></div>
+            </div>
+
+            <!-- Grade de Categorias -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6">
+                <!-- Categoria 1 -->
+                <div onclick="filterCategory('Vestidos')" class="group cursor-pointer relative overflow-hidden rounded-xl bg-stone-100 aspect-[3/4] shadow-sm hover:shadow-md transition-all duration-500">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Categoria Vestidos">
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/20 to-transparent flex flex-col justify-end p-5">
+                        <h3 class="text-white font-serif text-lg tracking-wider mb-1">Vestidos</h3>
+                        <p class="text-stone-300 text-[10px] tracking-widest uppercase font-light">Ver Coleção</p>
+                    </div>
+                </div>
+
+                <!-- Categoria 2 -->
+                <div onclick="filterCategory('Conjuntos')" class="group cursor-pointer relative overflow-hidden rounded-xl bg-stone-100 aspect-[3/4] shadow-sm hover:shadow-md transition-all duration-500">
+                    <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Categoria Conjuntos">
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/20 to-transparent flex flex-col justify-end p-5">
+                        <h3 class="text-white font-serif text-lg tracking-wider mb-1">Conjuntos</h3>
+                        <p class="text-stone-300 text-[10px] tracking-widest uppercase font-light">Ver Coleção</p>
+                    </div>
+                </div>
+
+                <!-- Categoria 3 -->
+                <div onclick="filterCategory('Blusas')" class="group cursor-pointer relative overflow-hidden rounded-xl bg-stone-100 aspect-[3/4] shadow-sm hover:shadow-md transition-all duration-500">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Categoria Blusas">
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/20 to-transparent flex flex-col justify-end p-5">
+                        <h3 class="text-white font-serif text-lg tracking-wider mb-1">Blusas</h3>
+                        <p class="text-stone-300 text-[10px] tracking-widest uppercase font-light">Ver Coleção</p>
+                    </div>
+                </div>
+
+                <!-- Categoria 4 -->
+                <div onclick="filterCategory('Calças')" class="group cursor-pointer relative overflow-hidden rounded-xl bg-stone-100 aspect-[3/4] shadow-sm hover:shadow-md transition-all duration-500">
+                    <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Categoria Calças">
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/20 to-transparent flex flex-col justify-end p-5">
+                        <h3 class="text-white font-serif text-lg tracking-wider mb-1">Calças</h3>
+                        <p class="text-stone-300 text-[10px] tracking-widest uppercase font-light">Ver Coleção</p>
+                    </div>
+                </div>
+
+                <!-- Categoria 5 -->
+                <div onclick="filterCategory('Saias')" class="group cursor-pointer relative overflow-hidden rounded-xl bg-stone-100 aspect-[3/4] shadow-sm hover:shadow-md transition-all duration-500">
+                    <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Categoria Saias">
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/20 to-transparent flex flex-col justify-end p-5">
+                        <h3 class="text-white font-serif text-lg tracking-wider mb-1">Saias</h3>
+                        <p class="text-stone-300 text-[10px] tracking-widest uppercase font-light">Ver Coleção</p>
+                    </div>
+                </div>
+
+                <!-- Categoria 6 -->
+                <div onclick="filterCategory('Shorts')" class="group cursor-pointer relative overflow-hidden rounded-xl bg-stone-100 aspect-[3/4] shadow-sm hover:shadow-md transition-all duration-500">
+                    <img src="https://images.unsplash.com/photo-1591195853828-11db59a44f6b?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Categoria Shorts">
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/20 to-transparent flex flex-col justify-end p-5">
+                        <h3 class="text-white font-serif text-lg tracking-wider mb-1">Shorts</h3>
+                        <p class="text-stone-300 text-[10px] tracking-widest uppercase font-light">Ver Coleção</p>
+                    </div>
+                </div>
+
+                <!-- Categoria 7 -->
+                <div onclick="filterCategory('Macacões')" class="group cursor-pointer relative overflow-hidden rounded-xl bg-stone-100 aspect-[3/4] shadow-sm hover:shadow-md transition-all duration-500">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Categoria Macacões">
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/20 to-transparent flex flex-col justify-end p-5">
+                        <h3 class="text-white font-serif text-lg tracking-wider mb-1">Macacões</h3>
+                        <p class="text-stone-300 text-[10px] tracking-widest uppercase font-light">Ver Coleção</p>
+                    </div>
+                </div>
+
+                <!-- Categoria 8 -->
+                <div onclick="filterCategory('Moda Fitness')" class="group cursor-pointer relative overflow-hidden rounded-xl bg-stone-100 aspect-[3/4] shadow-sm hover:shadow-md transition-all duration-500">
+                    <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Categoria Moda Fitness">
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/20 to-transparent flex flex-col justify-end p-5">
+                        <h3 class="text-white font-serif text-lg tracking-wider mb-1">Moda Fitness</h3>
+                        <p class="text-stone-300 text-[10px] tracking-widest uppercase font-light">Ver Coleção</p>
+                    </div>
+                </div>
+
+                <!-- Categoria 9 -->
+                <div onclick="filterCategory('Moda Praia')" class="group cursor-pointer relative overflow-hidden rounded-xl bg-stone-100 aspect-[3/4] shadow-sm hover:shadow-md transition-all duration-500">
+                    <img src="https://images.unsplash.com/photo-1507553532144-b9df5e38c8d1?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Categoria Moda Praia">
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/20 to-transparent flex flex-col justify-end p-5">
+                        <h3 class="text-white font-serif text-lg tracking-wider mb-1">Moda Praia</h3>
+                        <p class="text-stone-300 text-[10px] tracking-widest uppercase font-light">Ver Coleção</p>
+                    </div>
+                </div>
+
+                <!-- Categoria 10 -->
+                <div onclick="filterCategory('Acessórios')" class="group cursor-pointer relative overflow-hidden rounded-xl bg-stone-100 aspect-[3/4] shadow-sm hover:shadow-md transition-all duration-500">
+                    <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Categoria Acessórios">
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/20 to-transparent flex flex-col justify-end p-5">
+                        <h3 class="text-white font-serif text-lg tracking-wider mb-1">Acessórios</h3>
+                        <p class="text-stone-300 text-[10px] tracking-widest uppercase font-light">Ver Coleção</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER INTERMEDIÁRIO DE CUPOM -->
+    <section class="bg-petunia-light py-10 border-y border-petunia-soft/40 select-none">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-left">
+                <span class="text-xs font-bold tracking-[0.2em] text-petunia-dark uppercase block mb-1">Oferta de Boas-vindas</span>
+                <h3 class="font-serif text-2xl font-bold text-stone-900">Garanta 10% OFF na sua primeira compra!</h3>
+                <p class="text-xs text-stone-600 mt-1">Insira o código enviado pelo WhatsApp no momento de fechar o carrinho.</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="bg-white border-2 border-dashed border-petunia-base text-stone-900 text-sm font-extrabold tracking-widest px-5 py-3 rounded-md uppercase">PETUNIA10</span>
+                <button onclick="copyCoupon()" class="bg-stone-950 hover:bg-petunia-base text-white hover:text-white px-5 py-3.5 text-xs font-bold tracking-widest uppercase transition-colors rounded-md flex items-center gap-2">
+                    <i class="fa-solid fa-copy"></i> Copiar
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO PRODUTOS (VITRINE) -->
+    <section id="produtos" class="py-20 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-12">
+                <span class="text-xs uppercase tracking-[0.25em] font-medium text-petunia-base block mb-2">Vitrine Exclusiva</span>
+                <h2 id="vitrine-title" class="font-serif text-3xl sm:text-4xl font-light text-stone-950 uppercase tracking-widest">Coleção Completa</h2>
+                <div class="h-[1px] w-12 bg-petunia-base mx-auto mt-4"></div>
+            </div>
+
+            <!-- Filtros Rápidos -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-12">
+                <button onclick="filterCategory('all')" id="btn-cat-all" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 border bg-stone-900 text-white border-stone-900">Todos os Looks</button>
+                <button onclick="filterCategory('Vestidos')" id="btn-cat-Vestidos" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 border bg-white text-stone-600 border-stone-200 hover:border-petunia-base hover:text-petunia-base">Vestidos</button>
+                <button onclick="filterCategory('Conjuntos')" id="btn-cat-Conjuntos" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 border bg-white text-stone-600 border-stone-200 hover:border-petunia-base hover:text-petunia-base">Conjuntos</button>
+                <button onclick="filterCategory('Blusas')" id="btn-cat-Blusas" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 border bg-white text-stone-600 border-stone-200 hover:border-petunia-base hover:text-petunia-base">Blusas</button>
+                <button onclick="filterCategory('Calças')" id="btn-cat-Calças" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 border bg-white text-stone-600 border-stone-200 hover:border-petunia-base hover:text-petunia-base">Calças</button>
+                <button onclick="filterCategory('Saias')" id="btn-cat-Saias" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 border bg-white text-stone-600 border-stone-200 hover:border-petunia-base hover:text-petunia-base">Saias</button>
+                <button onclick="filterCategory('Shorts')" id="btn-cat-Shorts" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 border bg-white text-stone-600 border-stone-200 hover:border-petunia-base hover:text-petunia-base">Shorts</button>
+                <button onclick="filterCategory('Macacões')" id="btn-cat-Macacões" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 border bg-white text-stone-600 border-stone-200 hover:border-petunia-base hover:text-petunia-base">Macacões</button>
+                <button onclick="filterCategory('Moda Fitness')" id="btn-cat-Fitness" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 border bg-white text-stone-600 border-stone-200 hover:border-petunia-base hover:text-petunia-base">Fitness</button>
+                <button onclick="filterCategory('Moda Praia')" id="btn-cat-Praia" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 border bg-white text-stone-600 border-stone-200 hover:border-petunia-base hover:text-petunia-base">Praia</button>
+                <button onclick="filterCategory('Acessórios')" id="btn-cat-Acessórios" class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 border bg-white text-stone-600 border-stone-200 hover:border-petunia-base hover:text-petunia-base">Acessórios</button>
+            </div>
+
+            <!-- Grade de Produtos -->
+            <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12">
+                <!-- Injetado dinamicamente via JS (mínimo 50 itens) -->
+            </div>
+
+            <!-- Botão Ver Mais / Ver Tudo -->
+            <div id="load-more-container" class="text-center mt-16">
+                <button onclick="showAllProducts()" class="border-2 border-stone-900 text-stone-900 hover:bg-stone-900 hover:text-white px-10 py-4 text-xs font-extrabold tracking-widest uppercase transition-all duration-300 rounded-sm">Carregar Coleção Completa (+ de 50 modelos)</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DESTAQUES & LOOKS INSPIRADORES -->
+    <section id="looks" class="py-24 bg-white border-t border-stone-100 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Informações do Lookbook -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs uppercase tracking-[0.3em] font-semibold text-petunia-base block">Guia de Estilo</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-light text-stone-950 uppercase leading-tight">Inspire-se no <br><span class="italic font-semibold">Street Style</span> Petúnia</h2>
+                    <p class="text-stone-600 text-sm leading-relaxed font-light">Nossos looks combinam tecidos nobres com modelagens estruturadas que fluem perfeitamente do dia para a noite. Veja como nossas clientes combinam e criam suas próprias versões de sofisticação.</p>
+                    
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-start gap-4">
+                            <span class="bg-petunia-light text-petunia-dark w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs shrink-0">01</span>
+                            <div>
+                                <h4 class="font-serif text-base font-bold text-stone-900">Coordenação Harmônica</h4>
+                                <p class="text-xs text-stone-500 mt-1">Blusas leves combinadas com alfaiataria criam silhuetas modernas e sofisticadas.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <span class="bg-petunia-light text-petunia-dark w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs shrink-0">02</span>
+                            <div>
+                                <h4 class="font-serif text-base font-bold text-stone-900">Acessórios que Elevam</h4>
+                                <p class="text-xs text-stone-500 mt-1">Complete o look com cintos delicados e bolsas estruturadas da nossa linha exclusiva.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Painel Visual de Looks -->
+                <div class="lg:col-span-7 grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <div class="group relative overflow-hidden rounded-2xl bg-stone-100 shadow-sm aspect-[4/5]">
+                            <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Look Street Style Petúnia">
+                            <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-xs text-[10px] text-stone-900 uppercase font-bold tracking-widest px-3 py-1 rounded-full">Casual Chic</span>
+                        </div>
+                        <div class="group relative overflow-hidden rounded-2xl bg-stone-100 shadow-sm aspect-[4/4]">
+                            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Look Clássico Moderno">
+                            <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-xs text-[10px] text-stone-900 uppercase font-bold tracking-widest px-3 py-1 rounded-full">Alfaiataria</span>
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <div class="group relative overflow-hidden rounded-2xl bg-stone-100 shadow-sm aspect-[4/4]">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Sorriso e Moda Premium">
+                            <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-xs text-[10px] text-stone-900 uppercase font-bold tracking-widest px-3 py-1 rounded-full">Essenciais</span>
+                        </div>
+                        <div class="group relative overflow-hidden rounded-2xl bg-stone-100 shadow-sm aspect-[4/5]">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Look Festa e Eventos Petúnia">
+                            <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-xs text-[10px] text-stone-900 uppercase font-bold tracking-widest px-3 py-1 rounded-full">Feminilidade</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DIFERENCIAIS E BENEFÍCIOS -->
+    <section class="py-16 bg-petunia-light/40 border-y border-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Benefício 1 -->
+                <div class="text-center p-4">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm text-petunia-dark">
+                        <i class="fa-solid fa-truck text-lg"></i>
+                    </div>
+                    <h3 class="font-serif text-sm font-semibold text-stone-900 uppercase tracking-widest">Entrega Rápida</h3>
+                    <p class="text-xs text-stone-500 mt-2 font-light">Enviamos no mesmo dia útil para todo o Brasil.</p>
+                </div>
+
+                <!-- Benefício 2 -->
+                <div class="text-center p-4">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm text-petunia-dark">
+                        <i class="fa-solid fa-lock text-lg"></i>
+                    </div>
+                    <h3 class="font-serif text-sm font-semibold text-stone-900 uppercase tracking-widest">Compra Segura</h3>
+                    <p class="text-xs text-stone-500 mt-2 font-light">Processamento seguro por pix ou cartão.</p>
+                </div>
+
+                <!-- Benefício 3 -->
+                <div class="text-center p-4">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm text-petunia-dark">
+                        <i class="fa-solid fa-gem text-lg"></i>
+                    </div>
+                    <h3 class="font-serif text-sm font-semibold text-stone-900 uppercase tracking-widest">Qualidade Premium</h3>
+                    <p class="text-xs text-stone-500 mt-2 font-light">Tecidos nobres com costura reforçada.</p>
+                </div>
+
+                <!-- Benefício 4 -->
+                <div class="text-center p-4">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm text-petunia-dark">
+                        <i class="fa-solid fa-comments text-lg"></i>
+                    </div>
+                    <h3 class="font-serif text-sm font-semibold text-stone-900 uppercase tracking-widest">Atendimento VIP</h3>
+                    <p class="text-xs text-stone-500 mt-2 font-light">Suporte completo e humano via WhatsApp.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DEPOIMENTOS -->
+    <section id="depoimentos" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-16">
+                <span class="text-xs uppercase tracking-[0.25em] font-medium text-petunia-base block mb-2">Opinião de Quem Ama</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-light text-stone-950 uppercase tracking-widest">Nossas Clientes</h2>
+                <div class="h-[1px] w-12 bg-petunia-base mx-auto mt-4"></div>
+            </div>
+
+            <!-- Grade de Depoimentos -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Depoimento 1 -->
+                <div class="bg-stone-50 p-8 rounded-2xl border border-stone-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 gap-1 mb-5">
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                        </div>
+                        <p class="text-stone-700 text-sm font-light leading-relaxed mb-6 italic">"Amei a qualidade do Vestido Midi Aurora! O caimento ficou perfeito e o tecido é super leve e fresco. O envio foi super rápido e a caixinha veio perfumada. Atendimento impecável!"</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&auto=format&fit=crop" class="w-12 h-12 rounded-full object-cover" alt="Foto da cliente Amanda Rebouças">
+                        <div>
+                            <h4 class="font-serif text-sm font-bold text-stone-900">Amanda Rebouças</h4>
+                            <span class="text-[10px] text-stone-400 tracking-wider">São Paulo - SP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Depoimento 2 -->
+                <div class="bg-stone-50 p-8 rounded-2xl border border-stone-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 gap-1 mb-5">
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                        </div>
+                        <p class="text-stone-700 text-sm font-light leading-relaxed mb-6 italic">"Fiz minha primeira compra do Conjunto Bella de linho e fiquei encantada. É realmente alfaiataria premium. Suporte excelente pelo WhatsApp tirando todas as minhas dúvidas de tamanho."</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?q=80&w=150&auto=format&fit=crop" class="w-12 h-12 rounded-full object-cover" alt="Foto da cliente Carolina Medeiros">
+                        <div>
+                            <h4 class="font-serif text-sm font-bold text-stone-900">Carolina Medeiros</h4>
+                            <span class="text-[10px] text-stone-400 tracking-wider">Belo Horizonte - MG</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Depoimento 3 -->
+                <div class="bg-stone-50 p-8 rounded-2xl border border-stone-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 gap-1 mb-5">
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                            <i class="fa-solid fa-star text-xs"></i>
+                        </div>
+                        <p class="text-stone-700 text-sm font-light leading-relaxed mb-6 italic">"A Calça Alfaiataria veste incrivelmente bem! O tecido não amassa fácil e tem um acabamento interior belíssimo. Com certeza comprarei mais peças para o meu guarda-roupa de trabalho."</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=150&auto=format&fit=crop" class="w-12 h-12 rounded-full object-cover" alt="Foto da cliente Mariana Silveira">
+                        <div>
+                            <h4 class="font-serif text-sm font-bold text-stone-900">Mariana Silveira</h4>
+                            <span class="text-[10px] text-stone-400 tracking-wider">Rio de Janeiro - RJ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSCREVER-SE EM PROMOÇÕES -->
+    <section class="py-16 bg-stone-950 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+            <span class="text-xs uppercase tracking-[0.3em] font-semibold text-petunia-soft block">Newsletter Petúnia</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-light">Seja uma VIP e receba novidades</h2>
+            <p class="text-stone-400 text-xs sm:text-sm font-light tracking-wide max-w-lg mx-auto">Cadastre seu e-mail e seja avisada sobre lançamentos de coleções e promoções antes de todo mundo.</p>
+            <form onsubmit="handleNewsletter(event)" class="flex flex-col sm:flex-row items-center justify-center gap-2 max-w-md mx-auto pt-2">
+                <input type="email" placeholder="Seu e-mail favorito" required class="bg-white/10 text-white placeholder-stone-500 border border-white/20 focus:outline-none focus:ring-1 focus:ring-petunia-base px-5 py-3 rounded-md w-full text-sm">
+                <button type="submit" class="bg-white text-stone-950 hover:bg-petunia-soft font-bold text-xs tracking-widest uppercase px-6 py-3.5 rounded-md transition-colors shrink-0 w-full sm:w-auto">Quero Participar</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- CARRINHO LATERAL DE COMPRAS -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden pointer-events-none">
+        <div class="absolute inset-0 bg-stone-900/40 opacity-0 transition-opacity duration-300 pointer-events-auto" id="cart-overlay" onclick="closeCart()"></div>
+        <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+            <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col pointer-events-auto transform translate-x-full transition-transform duration-300" id="cart-panel">
+                <!-- Cabeçalho do Carrinho -->
+                <div class="px-6 py-5 border-b border-stone-100 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-bag-shopping text-stone-800 text-lg"></i>
+                        <h3 class="font-serif text-lg font-semibold text-stone-950 uppercase tracking-wider">Sua Sacola</h3>
+                        <span id="cart-items-indicator" class="text-xs text-stone-400 font-medium">(0)</span>
+                    </div>
+                    <button onclick="closeCart()" class="text-stone-400 hover:text-stone-950 transition-colors p-1" aria-label="Fechar sacola">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Lista de Produtos (Scrollable) -->
+                <div class="flex-1 overflow-y-auto px-6 py-4 space-y-4" id="cart-items-container">
+                    <!-- Gerado dinamicamente -->
+                    <div class="text-center py-12 flex flex-col items-center justify-center text-stone-400">
+                        <i class="fa-solid fa-basket-shopping text-5xl text-stone-200 mb-4"></i>
+                        <p class="text-sm">Sua sacola está vazia.</p>
+                        <button onclick="closeCart()" class="mt-4 text-xs font-bold uppercase tracking-widest text-petunia-base hover:text-petunia-dark">Começar a Comprar</button>
+                    </div>
+                </div>
+
+                <!-- Resumo Fixo de Valores -->
+                <div class="border-t border-stone-100 px-6 py-5 bg-stone-50 space-y-4">
+                    <div class="flex justify-between text-sm text-stone-600">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal">R$ 0,00</span>
+                    </div>
+                    <div class="flex justify-between items-center text-sm text-stone-600">
+                        <div class="flex items-center gap-1.5">
+                            <span>Frete</span>
+                            <span class="text-[10px] bg-emerald-500/10 text-emerald-600 font-bold px-1.5 py-0.5 rounded-full uppercase" id="frete-badge">Falta pouco</span>
+                        </div>
+                        <span id="cart-shipping">Calcule no fechamento</span>
+                    </div>
+                    <div class="h-[1px] bg-stone-200/50"></div>
+                    <div class="flex justify-between text-base font-bold text-stone-950">
+                        <span>Total estimado</span>
+                        <span id="cart-total" class="text-petunia-dark">R$ 0,00</span>
+                    </div>
+
+                    <!-- Botão Finalizar Pedido -->
+                    <div class="pt-2">
+                        <button onclick="sendOrderToWhatsApp()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold tracking-[0.2em] uppercase py-4 rounded-md shadow-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            Finalizar no WhatsApp
+                        </button>
+                        <p class="text-[10px] text-stone-400 text-center mt-2.5">O WhatsApp abrirá com todos os dados da sua sacola.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICAÇÃO TOAST DE ADICIONADO AO CARRINHO -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 bg-stone-900 text-white px-5 py-4 rounded-xl shadow-xl max-w-sm">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-lg shrink-0"></i>
+        <div>
+            <p class="text-xs font-semibold uppercase tracking-wider">Item adicionado!</p>
+            <p class="text-[11px] text-stone-300 mt-0.5" id="toast-product-name"></p>
+        </div>
+    </div>
+
+    <!-- RODAPÉ (FOOTER) -->
+    <footer class="bg-stone-950 text-stone-300 pt-16 pb-8 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-12 border-b border-stone-900">
+                <!-- Informações e Atendimento -->
+                <div class="space-y-4">
+                    <span class="font-serif text-2xl tracking-[0.25em] font-medium text-white uppercase block">Petúnia</span>
+                    <p class="text-xs text-stone-400 font-light leading-relaxed">A Petúnia Store é uma boutique exclusiva focada em valorizar a feminilidade, o estilo refinado e a alta qualidade. Nosso objetivo é proporcionar uma experiência de vestir única.</p>
+                    <!-- Redes Sociais -->
+                    <div class="flex space-x-4 pt-2">
+                        <a href="https://instagram.com" target="_blank" class="w-8 h-8 rounded-full border border-stone-800 hover:border-petunia-soft flex items-center justify-center hover:text-petunia-soft transition-colors" aria-label="Siga no Instagram">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" class="w-8 h-8 rounded-full border border-stone-800 hover:border-petunia-soft flex items-center justify-center hover:text-petunia-soft transition-colors" aria-label="Siga no Facebook">
+                            <i class="fa-brands fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="https://pinterest.com" target="_blank" class="w-8 h-8 rounded-full border border-stone-800 hover:border-petunia-soft flex items-center justify-center hover:text-petunia-soft transition-colors" aria-label="Siga no Pinterest">
+                            <i class="fa-brands fa-pinterest-p text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Links Rápidos -->
+                <div>
+                    <h4 class="font-serif text-sm font-semibold text-white uppercase tracking-widest mb-6">Explore</h4>
+                    <ul class="space-y-3 text-xs text-stone-400 font-light">
+                        <li><a href="#" class="hover:text-petunia-soft transition-colors">Início</a></li>
+                        <li><a href="#categorias" class="hover:text-petunia-soft transition-colors">Categorias de Looks</a></li>
+                        <li><a href="#produtos" class="hover:text-petunia-soft transition-colors">Vitrine de Produtos</a></li>
+                        <li><a href="#looks" class="hover:text-petunia-soft transition-colors">Guia de Inspiração</a></li>
+                        <li><a href="#depoimentos" class="hover:text-petunia-soft transition-colors">Depoimentos de Clientes</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contatos e Localização -->
+                <div>
+                    <h4 class="font-serif text-sm font-semibold text-white uppercase tracking-widest mb-6">Atendimento</h4>
+                    <ul class="space-y-4 text-xs text-stone-400 font-light">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-petunia-soft text-sm shrink-0 mt-0.5"></i>
+                            <span>Av. Paulista, 1000 - Cerqueira César, São Paulo - SP, CEP 01310-100</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-petunia-soft text-sm shrink-0"></i>
+                            <span>(11) 99999-9999</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-petunia-soft text-sm shrink-0"></i>
+                            <span>atendimento@petuniastore.com.br</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Horário de Atendimento -->
+                <div>
+                    <h4 class="font-serif text-sm font-semibold text-white uppercase tracking-widest mb-6">Horário de Funcionamento</h4>
+                    <ul class="space-y-3 text-xs text-stone-400 font-light">
+                        <li class="flex justify-between border-b border-stone-900 pb-2">
+                            <span>Segunda a Sexta</span>
+                            <span class="text-white font-medium">09:00 - 19:00</span>
+                        </li>
+                        <li class="flex justify-between border-b border-stone-900 pb-2">
+                            <span>Sábados</span>
+                            <span class="text-white font-medium">10:00 - 17:00</span>
+                        </li>
+                        <li class="flex justify-between pb-2 text-stone-500">
+                            <span>Domingos</span>
+                            <span>Fechado</span>
+                        </li>
+                    </ul>
+                    <div class="mt-4 p-3 bg-white/5 rounded-lg border border-white/10 flex items-center gap-3">
+                        <i class="fa-solid fa-shield-halved text-petunia-soft text-base"></i>
+                        <span class="text-[10px] tracking-wide uppercase text-stone-300">Compra 100% Protegida</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-stone-500 font-light gap-4">
+                <p>Petúnia Store Ltda. CNPJ: 12.345.678/0001-99. Todos os direitos reservados. © 2026</p>
+                <!-- Bandeiras de Pagamento -->
+                <div class="flex gap-2 text-stone-400 text-lg">
+                    <i class="fa-brands fa-cc-visa" title="Visa"></i>
+                    <i class="fa-brands fa-cc-mastercard" title="Mastercard"></i>
+                    <i class="fa-brands fa-pix" title="Pix">
+                        <span class="text-xs font-bold font-sans">Pix</span>
+                    </i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BANCO DE DADOS DE PRODUTOS (50+ Itens) -->
+    <script>
+        const productsDatabase = [
+            // Categoria: Vestidos
+            {
+                id: 1, name: "Vestido Floral Petúnia", category: "Vestidos", sizes: ["P", "M", "G"],
+                colors: ["Multicor", "Rosa"], price: 219.90, promoPrice: 189.90, badge: "Destaque", stars: 5,
+                image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 2, name: "Vestido Midi Elegance", category: "Vestidos", sizes: ["PP", "P", "M"],
+                colors: ["Preto", "Nude"], price: 259.90, promoPrice: null, badge: "Mais Vendido", stars: 5,
+                image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 3, name: "Vestido Longo Sol", category: "Vestidos", sizes: ["P", "M", "G", "GG"],
+                colors: ["Amarelo", "Off-White"], price: 299.90, promoPrice: 249.90, badge: "Promoção", stars: 4,
+                image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 4, name: "Vestido Curto Romântico", category: "Vestidos", sizes: ["P", "M"],
+                colors: ["Verde Pastel", "Rose"], price: 189.90, promoPrice: null, badge: "Novidade", stars: 5,
+                image: "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 5, name: "Vestido Slip Dress Cetim", category: "Vestidos", sizes: ["P", "M", "G"],
+                colors: ["Preto", "Champagne"], price: 229.90, promoPrice: null, badge: "Últimas Unidades", stars: 5,
+                image: "https://images.unsplash.com/photo-1485968579580-b6d095142e6e?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 6, name: "Vestido Envelope Verão", category: "Vestidos", sizes: ["P", "M", "G"],
+                colors: ["Azul Celeste", "Estampado"], price: 199.90, promoPrice: 159.90, badge: "Promoção", stars: 4,
+                image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=600&auto=format&fit=crop"
+            },
+
+            // Categoria: Conjuntos
+            {
+                id: 7, name: "Conjunto Bella Alfaiataria", category: "Conjuntos", sizes: ["P", "M", "G"],
+                colors: ["Lavanda", "Areia"], price: 349.90, promoPrice: null, badge: "Destaque", stars: 5,
+                image: "https://images.unsplash.com/photo-1581044777550-4cfa60707c03?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 8, name: "Conjunto Moletom Soft Luxe", category: "Conjuntos", sizes: ["P", "M", "G", "GG"],
+                colors: ["Cinza", "Rosa Seco"], price: 279.90, promoPrice: 199.90, badge: "Promoção", stars: 5,
+                image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 9, name: "Conjunto Cropped e Saia Midi", category: "Conjuntos", sizes: ["P", "M"],
+                colors: ["Branco", "Terracota"], price: 249.90, promoPrice: null, badge: "Novidade", stars: 4,
+                image: "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 10, name: "Conjunto Colete e Short Linho", category: "Conjuntos", sizes: ["P", "M", "G"],
+                colors: ["Cru", "Preto"], price: 299.90, promoPrice: null, badge: "Mais Vendido", stars: 5,
+                image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 11, name: "Conjunto Tricot Soft Line", category: "Conjuntos", sizes: ["U"],
+                colors: ["Bege", "Verde Oliva"], price: 269.90, promoPrice: 229.90, badge: "Últimas Unidades", stars: 4,
+                image: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=600&auto=format&fit=crop"
+            },
+
+            // Categoria: Blusas
+            {
+                id: 12, name: "Blusa Aurora Seda", category: "Blusas", sizes: ["P", "M", "G"],
+                colors: ["Rose", "Off-White", "Marinho"], price: 149.90, promoPrice: null, badge: "Destaque", stars: 5,
+                image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 13, name: "Cropped Renda Romantique", category: "Blusas", sizes: ["PP", "P", "M"],
+                colors: ["Preto", "Branco"], price: 119.90, promoPrice: 89.90, badge: "Promoção", stars: 4,
+                image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 14, name: "Camisa Algodão Egípcio", category: "Blusas", sizes: ["P", "M", "G", "GG"],
+                colors: ["Azul Claro", "Rosa Bebê"], price: 189.90, promoPrice: null, badge: "Novidade", stars: 5,
+                image: "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 15, name: "T-Shirt Premium Algodão", category: "Blusas", sizes: ["P", "M", "G"],
+                colors: ["Preto", "Branco", "Mescla"], price: 79.90, promoPrice: null, badge: "Mais Vendido", stars: 4,
+                image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 16, name: "Blusa Manga Bufante", category: "Blusas", sizes: ["P", "M"],
+                colors: ["Verde Menta", "Lilás"], price: 139.90, promoPrice: 119.90, badge: "Últimas Unidades", stars: 5,
+                image: "https://images.unsplash.com/photo-1551163943-3f6a855d1153?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 17, name: "Regata Gola Alta Rib", category: "Blusas", sizes: ["P", "M", "G"],
+                colors: ["Caramelo", "Preto"], price: 89.90, promoPrice: null, badge: "Novidade", stars: 4,
+                image: "https://images.unsplash.com/photo-1618244972963-dbee1a7edc95?q=80&w=600&auto=format&fit=crop"
+            },
+
+            // Categoria: Calças
+            {
+                id: 18, name: "Calça Alfaiataria Premium", category: "Calças", sizes: ["36", "38", "40", "42"],
+                colors: ["Preto", "Areia", "Verde Militar"], price: 229.90, promoPrice: 199.90, badge: "Mais Vendido", stars: 5,
+                image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 19, name: "Calça Pantalona Elegance", category: "Calças", sizes: ["36", "38", "40", "44"],
+                colors: ["Branco", "Azul Escuro"], price: 249.90, promoPrice: null, badge: "Destaque", stars: 5,
+                image: "https://images.unsplash.com/photo-1509551388413-e18d0ac5d495?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 20, name: "Calça Wide Leg Jeans Soft", category: "Calças", sizes: ["34", "36", "38", "40", "42"],
+                colors: ["Azul Médio", "Azul Claro"], price: 199.90, promoPrice: null, badge: "Novidade", stars: 5,
+                image: "https://images.unsplash.com/photo-1582552938357-32b906df40cd?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 21, name: "Jogger Linho Comfort", category: "Calças", sizes: ["P", "M", "G"],
+                colors: ["Cáqui", "Verde Soft"], price: 189.90, promoPrice: 149.90, badge: "Promoção", stars: 4,
+                image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 22, name: "Calça Skinny Power Stretch", category: "Calças", sizes: ["36", "38", "40", "42"],
+                colors: ["Preto", "Bordô"], price: 179.90, promoPrice: null, badge: "Últimas Unidades", stars: 4,
+                image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=600&auto=format&fit=crop"
+            },
+
+            // Categoria: Saias
+            {
+                id: 23, name: "Saia Plissada Satin", category: "Saias", sizes: ["P", "M", "G"],
+                colors: ["Verde Esmeralda", "Nude"], price: 189.90, promoPrice: 159.90, badge: "Promoção", stars: 5,
+                image: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 24, name: "Saia Midi Canelada Chic", category: "Saias", sizes: ["P", "M"],
+                colors: ["Chumbo", "Terracota"], price: 129.90, promoPrice: null, badge: "Novidade", stars: 4,
+                image: "https://images.unsplash.com/photo-1601333144130-8cbb312386b6?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 25, name: "Saia Couro Eco fenda", category: "Saias", sizes: ["P", "M", "G"],
+                colors: ["Preto", "Vinho"], price: 199.90, promoPrice: null, badge: "Destaque", stars: 5,
+                image: "https://images.unsplash.com/photo-1582552938357-32b906df40cd?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 26, name: "Saia Jeans Destroyed", category: "Saias", sizes: ["36", "38", "40", "42"],
+                colors: ["Azul Denim"], price: 139.90, promoPrice: 119.90, badge: "Mais Vendido", stars: 4,
+                image: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=600&auto=format&fit=crop"
+            },
+
+            // Categoria: Shorts
+            {
+                id: 27, name: "Short Linho Premium", category: "Shorts", sizes: ["P", "M", "G"],
+                colors: ["Cru", "Preto", "Tijolo"], price: 149.90, promoPrice: null, badge: "Destaque", stars: 5,
+                image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 28, name: "Short Alfaiataria Donna", category: "Shorts", sizes: ["36", "38", "40"],
+                colors: ["Branco", "Verde Limão"], price: 169.90, promoPrice: 139.90, badge: "Promoção", stars: 5,
+                image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 29, name: "Short Jeans Barra Desfiada", category: "Shorts", sizes: ["36", "38", "40", "42"],
+                colors: ["Azul Sky"], price: 129.90, promoPrice: null, badge: "Novidade", stars: 4,
+                image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 30, name: "Short Boxer Satin", category: "Shorts", sizes: ["PP", "P", "M"],
+                colors: ["Preto", "Champagne"], price: 119.90, promoPrice: null, badge: "Últimas Unidades", stars: 4,
+                image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?q=80&w=600&auto=format&fit=crop"
+            },
+
+            // Categoria: Macacões
+            {
+                id: 31, name: "Macacão Pantalona Noite", category: "Macacões", sizes: ["P", "M", "G"],
+                colors: ["Preto", "Vinho"], price: 329.90, promoPrice: 289.90, badge: "Destaque", stars: 5,
+                image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 32, name: "Macacão Utilitário Modern", category: "Macacões", sizes: ["P", "M", "G"],
+                colors: ["Bege", "Verde Militar"], price: 279.90, promoPrice: null, badge: "Novidade", stars: 5,
+                image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 33, name: "Macacão Pantacourt Fresh", category: "Macacões", sizes: ["P", "M", "G"],
+                colors: ["Floral", "Coral"], price: 239.90, promoPrice: 199.90, badge: "Promoção", stars: 4,
+                image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 34, name: "Macacão Alças Finas Linho", category: "Macacões", sizes: ["P", "M"],
+                colors: ["Off-White", "Mostarda"], price: 299.90, promoPrice: null, badge: "Mais Vendido", stars: 5,
+                image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=600&auto=format&fit=crop"
+            },
+
+            // Categoria: Moda Fitness
+            {
+                id: 35, name: "Legging Sculpt Cós Alto", category: "Moda Fitness", sizes: ["P", "M", "G"],
+                colors: ["Preto", "Chumbo"], price: 119.90, promoPrice: 99.90, badge: "Promoção", stars: 5,
+                image: "https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 36, name: "Top Alta Sustentação Cross", category: "Moda Fitness", sizes: ["P", "M", "G"],
+                colors: ["Preto", "Rosa Neon"], price: 89.90, promoPrice: null, badge: "Novidade", stars: 4,
+                image: "https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 37, name: "Conjunto Active Seamless", category: "Moda Fitness", sizes: ["P", "M"],
+                colors: ["Azul Petróleo", "Lilás"], price: 189.90, promoPrice: null, badge: "Mais Vendido", stars: 5,
+                image: "https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 38, name: "Short Corrida Ultra Fresh", category: "Moda Fitness", sizes: ["P", "M", "G"],
+                colors: ["Preto", "Cinza Claro"], price: 79.90, promoPrice: 64.90, badge: "Promoção", stars: 4,
+                image: "https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=600&auto=format&fit=crop"
+            },
+
+            // Categoria: Moda Praia
+            {
+                id: 39, name: "Biquíni Cortininha Classic", category: "Moda Praia", sizes: ["P", "M", "G"],
+                colors: ["Bordô", "Estampado Tropical"], price: 149.95, promoPrice: 129.90, badge: "Promoção", stars: 5,
+                image: "https://images.unsplash.com/photo-1507553532144-b9df5e38c8d1?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 40, name: "Maiô Engana Mamãe Chic", category: "Moda Praia", sizes: ["P", "M", "G"],
+                colors: ["Preto", "Terracota"], price: 189.90, promoPrice: null, badge: "Novidade", stars: 5,
+                image: "https://images.unsplash.com/photo-1507553532144-b9df5e38c8d1?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 41, name: "Saída de Praia Chemise", category: "Moda Praia", sizes: ["U"],
+                colors: ["Branco", "Bege"], price: 159.90, promoPrice: null, badge: "Mais Vendido", stars: 4,
+                image: "https://images.unsplash.com/photo-1507553532144-b9df5e38c8d1?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 42, name: "Canga Toalha Estampa Rio", category: "Moda Praia", sizes: ["U"],
+                colors: ["Azul/Amarelo"], price: 99.90, promoPrice: 79.90, badge: "Promoção", stars: 4,
+                image: "https://images.unsplash.com/photo-1507553532144-b9df5e38c8d1?q=80&w=600&auto=format&fit=crop"
+            },
+
+            // Categoria: Acessórios
+            {
+                id: 43, name: "Bolsa Palha Riviera", category: "Acessórios", sizes: ["U"],
+                colors: ["Natural", "Marrom"], price: 179.90, promoPrice: null, badge: "Destaque", stars: 5,
+                image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 44, name: "Óculos de Sol Vintage", category: "Acessórios", sizes: ["U"],
+                colors: ["Tartaruga", "Preto"], price: 129.90, promoPrice: 99.90, badge: "Promoção", stars: 5,
+                image: "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 45, name: "Cinto Fivela Dourada", category: "Acessórios", sizes: ["U"],
+                colors: ["Caramelo", "Preto"], price: 69.90, promoPrice: null, badge: "Mais Vendido", stars: 4,
+                image: "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 46, name: "Mix Colares Boho Luxe", category: "Acessórios", sizes: ["U"],
+                colors: ["Dourado"], price: 89.90, promoPrice: null, badge: "Novidade", stars: 5,
+                image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 47, name: "Brinco Orgânico Texturizado", category: "Acessórios", sizes: ["U"],
+                colors: ["Dourado", "Prata"], price: 59.90, promoPrice: 49.90, badge: "Promoção", stars: 5,
+                image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=600&auto=format&fit=crop"
+            },
+
+            // Itens adicionais para ultrapassar o limite de 50 produtos premium
+            {
+                id: 48, name: "Vestido Midi Tricot Canelado", category: "Vestidos", sizes: ["P", "M"],
+                colors: ["Marrom Café", "Terracota"], price: 239.90, promoPrice: null, badge: "Novidade", stars: 5,
+                image: "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 49, name: "Conjunto Alfaiataria Risca de Giz", category: "Conjuntos", sizes: ["36", "38", "40", "42"],
+                colors: ["Cinza Risca"], price: 389.90, promoPrice: 319.90, badge: "Destaque", stars: 5,
+                image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 50, name: "Blusa Ampla Crepe Delicate", category: "Blusas", sizes: ["U"],
+                colors: ["Nude", "Azul Sereno"], price: 129.90, promoPrice: null, badge: "Promoção", stars: 4,
+                image: "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 51, name: "Vestido Longo Boho Dreams", category: "Vestidos", sizes: ["P", "M", "G"],
+                colors: ["Estampado Coral"], price: 319.90, promoPrice: 269.90, badge: "Últimas Unidades", stars: 5,
+                image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 52, name: "Bolsa Clutch Strass Gala", category: "Acessórios", sizes: ["U"],
+                colors: ["Prateado"], price: 199.90, promoPrice: null, badge: "Novidade", stars: 5,
+                image: "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?q=80&w=600&auto=format&fit=crop"
+            }
+        ];
+
+        // Estado Geral da Aplicação
+        let cart = [];
+        let currentCategoryFilter = 'all';
+        let isShowAllProducts = false;
+        let activeSlide = 0;
+        const totalSlides = 3;
+
+        // Ao Inicializar a Página
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+            startBannersLoop();
+            setupTopBarMessages();
+        });
+
+        // Loop de avisos do topo
+        function setupTopBarMessages() {
+            const messages = [
+                "Frete grátis acima de R$199",
+                "Troca facilitada em até 7 dias",
+                "Novidades e reposições toda semana"
+            ];
+            let currentMsgIdx = 0;
+            const topBar = document.getElementById('top-bar-carousel');
+            
+            setInterval(() => {
+                topBar.style.opacity = '0';
+                setTimeout(() => {
+                    currentMsgIdx = (currentMsgIdx + 1) % messages.length;
+                    topBar.innerHTML = `
+                        <span class="flex items-center gap-2 font-light tracking-widest uppercase">
+                            <i class="fa-solid fa-star text-petunia-soft text-[10px]"></i> ${messages[currentMsgIdx]}
+                        </span>
+                    `;
+                    topBar.style.opacity = '1';
+                }, 500);
+            }, 4000);
+        }
+
+        // CARROSSEL - Loop Automático
+        let bannerInterval;
+        function startBannersLoop() {
+            bannerInterval = setInterval(() => {
+                nextSlide();
+            }, 6000);
+        }
+
+        function showSlide(index) {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.slide-dot');
+            
+            slides.forEach((slide, idx) => {
+                if (idx === index) {
+                    slide.classList.remove('opacity-0');
+                    slide.classList.add('opacity-100', 'z-20');
+                    slide.classList.remove('z-10');
+                } else {
+                    slide.classList.add('opacity-0');
+                    slide.classList.remove('opacity-100', 'z-20');
+                    slide.classList.add('z-10');
+                }
+            });
+
+            dots.forEach((dot, idx) => {
+                if (idx === index) {
+                    dot.classList.add('bg-white');
+                    dot.classList.remove('bg-white/40');
+                } else {
+                    dot.classList.remove('bg-white');
+                    dot.classList.add('bg-white/40');
+                }
+            });
+            activeSlide = index;
+        }
+
+        function nextSlide() {
+            let next = (activeSlide + 1) % totalSlides;
+            showSlide(next);
+        }
+
+        function prevSlide() {
+            let prev = (activeSlide - 1 + totalSlides) % totalSlides;
+            showSlide(prev);
+        }
+
+        function setSlide(index) {
+            clearInterval(bannerInterval);
+            showSlide(index);
+            startBannersLoop();
+        }
+
+        // FILTROS DE CATEGORIA
+        function filterCategory(category) {
+            currentCategoryFilter = category;
+            
+            // Alterar estilo dos botões
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-stone-900', 'text-white', 'border-stone-900');
+                btn.classList.add('bg-white', 'text-stone-600', 'border-stone-200');
+            });
+
+            const activeBtn = document.getElementById(`btn-cat-${category === 'all' ? 'all' : category}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'text-stone-600', 'border-stone-200');
+                activeBtn.classList.add('bg-stone-900', 'text-white', 'border-stone-900');
+            }
+
+            // Atualizar Título da Vitrine
+            const titleEl = document.getElementById('vitrine-title');
+            titleEl.textContent = category === 'all' ? 'Coleção Completa' : category;
+
+            renderProducts();
+        }
+
+        // Renderizar Produtos com Limitação por Performance Inicial
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+
+            let filtered = productsDatabase;
+            if (currentCategoryFilter !== 'all') {
+                filtered = productsDatabase.filter(p => p.category.toLowerCase() === currentCategoryFilter.toLowerCase());
+            }
+
+            // Se não escolher "ver tudo" e estiver em "Todos", limita a exibição a 12 de forma inicial
+            const itemsToShow = isShowAllProducts || currentCategoryFilter !== 'all' ? filtered : filtered.slice(0, 12);
+
+            // Seletor de visualização do botão "Carregar Mais"
+            const loadMoreBtn = document.getElementById('load-more-container');
+            if (isShowAllProducts || currentCategoryFilter !== 'all' || filtered.length <= 12) {
+                loadMoreBtn.classList.add('hidden');
+            } else {
+                loadMoreBtn.classList.remove('hidden');
+            }
+
+            itemsToShow.forEach(product => {
+                const badgeColorMap = {
+                    "Novidade": "bg-amber-400 text-stone-950",
+                    "Promoção": "bg-rose-500 text-white",
+                    "Mais Vendido": "bg-stone-950 text-white",
+                    "Destaque": "bg-petunia-base text-white",
+                    "Últimas Unidades": "bg-orange-500 text-white"
+                };
+                
+                const badgeClass = badgeColorMap[product.badge] || "bg-petunia-base text-white";
+
+                const priceDisplay = product.promoPrice 
+                    ? `<span class="text-xs text-stone-400 line-through mr-2">R$ ${product.price.toFixed(2)}</span>
+                       <span class="text-sm font-extrabold text-stone-950 font-serif">R$ ${product.promoPrice.toFixed(2)}</span>`
+                    : `<span class="text-sm font-semibold text-stone-900 font-serif">R$ ${product.price.toFixed(2)}</span>`;
+
+                const starsHtml = Array.from({length: 5}, (_, i) => 
+                    `<i class="fa-solid fa-star text-[10px] ${i < product.stars ? 'text-amber-400' : 'text-stone-200'}"></i>`
+                ).join('');
+
+                const sizesHtml = product.sizes.map(s => 
+                    `<span class="border border-stone-200 text-[10px] text-stone-600 px-1.5 py-0.5 rounded font-mono">${s}</span>`
+                ).join(' ');
+
+                const colorsHtml = product.colors.map(c => 
+                    `<span class="text-[10px] text-stone-400 font-light">${c}</span>`
+                ).join(', ');
+
+                const productCard = `
+                    <div class="group flex flex-col justify-between h-full bg-white rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 relative border border-stone-100">
+                        <!-- Imagem do Produto -->
+                        <div class="relative overflow-hidden bg-stone-100 aspect-[3/4] cursor-pointer">
+                            <!-- Badge -->
+                            <span class="absolute top-3 left-3 z-10 ${badgeClass} text-[9px] tracking-widest font-extrabold uppercase px-3 py-1 rounded-sm shadow-xs">${product.badge}</span>
+                            
+                            <!-- Imagem Principal -->
+                            <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+                            
+                            <!-- Hover de ação rápida -->
+                            <div class="absolute inset-0 bg-stone-950/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center p-4">
+                                <button onclick="quickView(${product.id})" class="bg-white/95 text-stone-950 hover:bg-petunia-base hover:text-white w-full py-3 text-[10px] uppercase tracking-widest font-bold rounded shadow-xs transition-colors">Visualização Rápida</button>
+                            </div>
+                        </div>
+
+                        <!-- Info do Produto -->
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <span class="text-[9px] uppercase tracking-widest text-petunia-dark font-semibold">${product.category}</span>
+                                    <div class="flex">${starsHtml}</div>
+                                </div>
+                                <h3 class="font-serif text-sm font-semibold text-stone-900 group-hover:text-petunia-dark transition-colors truncate mb-1" title="${product.name}">${product.name}</h3>
+                                
+                                <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                                    ${sizesHtml}
+                                </div>
+                                <p class="text-[10px] text-stone-400 mb-2 truncate">Cores: ${colorsHtml}</p>
+                            </div>
+
+                            <div>
+                                <div class="mb-4">
+                                    ${priceDisplay}
+                                </div>
+                                
+                                <!-- Botões de Compra -->
+                                <div class="space-y-1.5">
+                                    <button onclick="addToCart(${product.id})" class="w-full bg-stone-950 hover:bg-petunia-base text-white text-[10px] font-bold tracking-widest uppercase py-3 rounded-md transition-all duration-300 flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-bag-shopping"></i>
+                                        Adicionar Sacola
+                                    </button>
+                                    <button onclick="buyNowWhatsApp(${product.id})" class="w-full border border-stone-200 hover:border-emerald-500 hover:text-emerald-600 text-stone-600 text-[9px] font-bold tracking-widest uppercase py-2.5 rounded-md transition-all duration-300 flex items-center justify-center gap-1.5">
+                                        <i class="fa-brands fa-whatsapp text-xs"></i>
+                                        Comprar no Whats
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += productCard;
+            });
+        }
+
+        // Mostrar todos os produtos cadastrados
+        function showAllProducts() {
+            isShowAllProducts = true;
+            renderProducts();
+        }
+
+        // GERENCIAMENTO DO CARRINHO (DINÂMICO)
+        function addToCart(productId) {
+            const product = productsDatabase.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+
+            updateCartUI();
+            showToastNotification(product.name);
+        }
+
+        function updateCartQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (!item) return;
+
+            item.quantity += change;
+            if (item.quantity <= 0) {
+                cart = cart.filter(item => item.id !== productId);
+            }
+
+            updateCartUI();
+        }
+
+        function removeCartItem(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            // Contagem total de itens
+            const totalItemsCount = cart.reduce((acc, item) => acc + item.quantity, 0);
+            document.getElementById('cart-count').textContent = totalItemsCount;
+            document.getElementById('cart-items-indicator').textContent = `(${totalItemsCount})`;
+
+            const itemsContainer = document.getElementById('cart-items-container');
+            
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = `
+                    <div class="text-center py-16 flex flex-col items-center justify-center text-stone-400">
+                        <i class="fa-solid fa-basket-shopping text-5xl text-stone-200 mb-4"></i>
+                        <p class="text-sm font-light">Sua sacola está vazia.</p>
+                        <button onclick="closeCart()" class="mt-4 text-xs font-bold uppercase tracking-widest text-petunia-base hover:text-petunia-dark">Adicionar Peças</button>
+                    </div>
+                `;
+                document.getElementById('cart-subtotal').textContent = "R$ 0,00";
+                document.getElementById('cart-shipping').textContent = "Calcule no fechamento";
+                document.getElementById('cart-total').textContent = "R$ 0,00";
+                document.getElementById('frete-badge').textContent = "Falta pouco";
+                document.getElementById('frete-badge').className = "text-[10px] bg-amber-500/10 text-amber-600 font-bold px-1.5 py-0.5 rounded-full uppercase";
+                return;
+            }
+
+            itemsContainer.innerHTML = '';
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                const itemPrice = item.promoPrice ? item.promoPrice : item.price;
+                const itemTotal = itemPrice * item.quantity;
+                subtotal += itemTotal;
+
+                const itemRow = `
+                    <div class="flex items-center gap-4 py-4 border-b border-stone-100">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-20 object-cover rounded-md bg-stone-100 shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-serif text-xs font-bold text-stone-900 truncate">${item.name}</h4>
+                            <p class="text-[10px] text-stone-400 mt-0.5">Tamanho: ${item.sizes[0]} | Cor: ${item.colors[0]}</p>
+                            <div class="flex items-center justify-between mt-2">
+                                <!-- Seletor de Quantidade -->
+                                <div class="flex items-center border border-stone-200 rounded-md bg-white">
+                                    <button onclick="updateCartQuantity(${item.id}, -1)" class="px-2 py-1 text-stone-500 hover:text-stone-900 text-xs"><i class="fa-solid fa-minus text-[10px]"></i></button>
+                                    <span class="px-2 text-xs font-semibold text-stone-800 font-mono">${item.quantity}</span>
+                                    <button onclick="updateCartQuantity(${item.id}, 1)" class="px-2 py-1 text-stone-500 hover:text-stone-900 text-xs"><i class="fa-solid fa-plus text-[10px]"></i></button>
+                                </div>
+                                <span class="text-xs font-bold font-serif text-stone-900">R$ ${itemTotal.toFixed(2)}</span>
+                            </div>
+                        </div>
+                        <button onclick="removeCartItem(${item.id})" class="text-stone-400 hover:text-rose-500 transition-colors p-1" aria-label="Remover item">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                `;
+                itemsContainer.innerHTML += itemRow;
+            });
+
+            // Lógica de Frete Grátis acima de R$199
+            let shippingText = "R$ 15,00";
+            let total = subtotal + 15;
+            const freteBadge = document.getElementById('frete-badge');
+
+            if (subtotal >= 199) {
+                shippingText = "GRÁTIS";
+                total = subtotal;
+                freteBadge.textContent = "GRÁTIS ATINGIDO";
+                freteBadge.className = "text-[10px] bg-emerald-500/10 text-emerald-600 font-bold px-1.5 py-0.5 rounded-full uppercase";
+            } else {
+                const rest = 199 - subtotal;
+                freteBadge.textContent = `Falte R$ ${rest.toFixed(2)} para frete grátis`;
+                freteBadge.className = "text-[10px] bg-amber-500/10 text-amber-600 font-bold px-1.5 py-0.5 rounded-full uppercase";
+            }
+
+            document.getElementById('cart-subtotal').textContent = `R$ ${subtotal.toFixed(2)}`;
+            document.getElementById('cart-shipping').textContent = shippingText === "GRÁTIS" ? shippingText : `R$ 15,00`;
+            document.getElementById('cart-total').textContent = `R$ ${total.toFixed(2)}`;
+        }
+
+        // ENVIO DO PEDIDO PARA O WHATSAPP
+        function sendOrderToWhatsApp() {
+            if (cart.length === 0) return;
+
+            let message = "🌸 *NOVO PEDIDO - PETÚNIA STORE* 🌸\n\n";
+            message += "Olá! Gostaria de finalizar a compra dos seguintes itens:\n\n";
+
+            let total = 0;
+            cart.forEach((item, index) => {
+                const price = item.promoPrice ? item.promoPrice : item.price;
+                const totalItem = price * item.quantity;
+                total += totalItem;
+
+                message += `*${index + 1}. ${item.name}*\n`;
+                message += `   • Tam: ${item.sizes[0]} | Cor: ${item.colors[0]}\n`;
+                message += `   • Quantidade: ${item.quantity}\n`;
+                message += `   • Preço Un: R$ ${price.toFixed(2)}\n`;
+                message += `   • Subtotal: R$ ${totalItem.toFixed(2)}\n\n`;
+            });
+
+            const shipping = total >= 199 ? 0 : 15.00;
+            const finalTotal = total + shipping;
+
+            message += `*Subtotal:* R$ ${total.toFixed(2)}\n`;
+            message += `*Frete:* ${shipping === 0 ? "GRÁTIS" : "R$ 15,00"}\n`;
+            message += `⭐️ *VALOR TOTAL:* R$ ${finalTotal.toFixed(2)}\n\n`;
+            message += "_Gostaria de combinar os detalhes de pagamento e entrega pelo Pix ou Cartão!_";
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/5511999999999?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // COMPRA RÁPIDA INDIVIDUAL DE UM PRODUTO
+        function buyNowWhatsApp(productId) {
+            const product = productsDatabase.find(p => p.id === productId);
+            if (!product) return;
+
+            const price = product.promoPrice ? product.promoPrice : product.price;
+            let message = "🌸 *INTERESSE EM PEÇA INDIVIDUAL - PETÚNIA STORE* 🌸\n\n";
+            message += `Olá! Fiquei encantada por este modelo da loja:\n\n`;
+            message += `*Produto:* ${product.name}\n`;
+            message += `*Categoria:* ${product.category}\n`;
+            message += `*Preço:* R$ ${price.toFixed(2)}\n`;
+            message += `*Tamanho de interesse:* ${product.sizes.join(' ou ')}\n\n`;
+            message += `Gostaria de verificar a disponibilidade e calcular o frete!`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/5511999999999?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // VISUALIZAÇÃO RÁPIDA (MODAL MOCKUP)
+        function quickView(productId) {
+            const product = productsDatabase.find(p => p.id === productId);
+            if (!product) return;
+
+            const price = product.promoPrice ? product.promoPrice : product.price;
+
+            // Criação dinâmica de modal
+            const modal = document.createElement('div');
+            modal.id = 'quickview-modal';
+            modal.className = 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-xs';
+            modal.innerHTML = `
+                <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden relative shadow-2xl flex flex-col md:flex-row">
+                    <button onclick="closeQuickView()" class="absolute top-4 right-4 text-stone-500 hover:text-stone-900 bg-white/85 p-1 rounded-full w-8 h-8 flex items-center justify-center shadow-xs z-10">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <div class="md:w-1/2 bg-stone-100 aspect-square md:aspect-auto">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover object-top">
+                    </div>
+                    <div class="p-6 md:w-1/2 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-petunia-dark font-semibold">${product.category}</span>
+                            <h3 class="font-serif text-xl font-bold text-stone-950 mt-1 mb-2">${product.name}</h3>
+                            <div class="flex items-center gap-1 text-amber-400 mb-4">
+                                <i class="fa-solid fa-star text-xs"></i>
+                                <i class="fa-solid fa-star text-xs"></i>
+                                <i class="fa-solid fa-star text-xs"></i>
+                                <i class="fa-solid fa-star text-xs"></i>
+                                <i class="fa-solid fa-star text-xs"></i>
+                                <span class="text-[11px] text-stone-400 ml-1">(Avaliações Premium)</span>
+                            </div>
+                            <p class="text-xs text-stone-500 font-light leading-relaxed mb-4">Peça exclusiva confeccionada sob rigoroso padrão de qualidade para um caimento fluido, confortável e sofisticado.</p>
+                            
+                            <div class="mb-4">
+                                <span class="text-xs text-stone-400 block mb-1">Tamanhos Disponíveis</span>
+                                <div class="flex gap-1.5">
+                                    ${product.sizes.map(s => `<span class="border border-stone-200 text-xs px-2.5 py-1 rounded font-medium">${s}</span>`).join('')}
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <span class="text-xs text-stone-400 block mb-1">Cores</span>
+                                <span class="text-xs text-stone-700 font-medium">${product.colors.join(', ')}</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="text-lg font-serif font-bold text-stone-950 mb-4">R$ ${price.toFixed(2)}</div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="addToCart(${product.id}); closeQuickView();" class="bg-stone-950 hover:bg-petunia-base text-white text-[10px] font-bold tracking-widest uppercase py-3.5 rounded-md transition-colors">Adicionar</button>
+                                <button onclick="buyNowWhatsApp(${product.id}); closeQuickView();" class="border border-emerald-500 hover:bg-emerald-50 text-emerald-600 text-[10px] font-bold tracking-widest uppercase py-3.5 rounded-md transition-colors flex items-center justify-center gap-1">
+                                    <i class="fa-brands fa-whatsapp text-xs"></i> WhatsApp
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quickview-modal');
+            if (modal) modal.remove();
+        }
+
+        // CONTROLES DE INTERFACE (OPEN/CLOSE DRAWER)
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('translate-x-full')) {
+                menu.classList.remove('translate-x-full');
+            } else {
+                menu.classList.add('translate-x-full');
+            }
+        }
+
+        function openCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const panel = document.getElementById('cart-panel');
+
+            drawer.classList.remove('pointer-events-none');
+            overlay.classList.remove('opacity-0');
+            panel.classList.remove('translate-x-full');
+        }
+
+        function closeCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const panel = document.getElementById('cart-panel');
+
+            drawer.classList.add('pointer-events-none');
+            overlay.classList.add('opacity-0');
+            panel.classList.add('translate-x-full');
+        }
+
+        // TOAST NOTIFICATION
+        function showToastNotification(productName) {
+            const toast = document.getElementById('toast-notification');
+            const nameSpan = document.getElementById('toast-product-name');
+
+            nameSpan.textContent = productName;
+            toast.classList.remove('opacity-0', 'translate-y-24');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-24');
+            }, 3000);
+        }
+
+        // NEWSLETTER SUBMIT
+        function handleNewsletter(event) {
+            event.preventDefault();
+            const input = event.target.querySelector('input');
+            const email = input.value;
+            
+            // Mensagem elegante sem alert
+            const div = document.createElement('div');
+            div.className = 'fixed top-6 left-1/2 -translate-x-1/2 bg-stone-900 text-white px-6 py-4 rounded-xl shadow-2xl z-50 text-xs tracking-wider uppercase font-bold text-center';
+            div.textContent = `Agradecemos por assinar, ${email}! Seu desconto está ativo.`;
+            document.body.appendChild(div);
+
+            setTimeout(() => {
+                div.remove();
+            }, 4000);
+            
+            input.value = '';
+        }
+
+        // COPIAR CUPOM
+        function copyCoupon() {
+            const el = document.createElement('textarea');
+            el.value = 'PETUNIA10';
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            const div = document.createElement('div');
+            div.className = 'fixed top-6 left-1/2 -translate-x-1/2 bg-emerald-500 text-white px-6 py-4 rounded-xl shadow-2xl z-50 text-xs tracking-wider uppercase font-bold text-center';
+            div.textContent = `Cupom "PETUNIA10" copiado com sucesso!`;
+            document.body.appendChild(div);
+
+            setTimeout(() => {
+                div.remove();
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
